@@ -535,6 +535,9 @@ export default function Menu() {
         >
           {currentCategory.items.map((item) => {
             const currentSelection = selectedItems[item.id];
+            const baseVarPrice = item.type === "variable" ? Object.values(item.sizes)[0] : 0;
+            const displayVarOriginal = currentSelection ? currentSelection.originalPrice : baseVarPrice;
+            const displayVarDiscounted = currentSelection ? currentSelection.price : getDiscountedPrice(baseVarPrice);
 
             return (
               <div
@@ -564,7 +567,21 @@ export default function Menu() {
                 </div>
 
                 {item.type === "variable" ? (
-                  <div className="mt-5 w-full">
+                  <div className="mt-5 w-full pt-3 border-t border-slate-50">
+                    <div className="flex items-center gap-2 mb-2.5">
+                      {!currentSelection && (
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">From</span>
+                      )}
+                      <span className="text-slate-400 line-through text-xs font-semibold">
+                        {currencyString}{displayVarOriginal.toLocaleString()}
+                      </span>
+                      <span className="text-orange-600 font-black text-sm">
+                        {currencyString}{displayVarDiscounted.toLocaleString()}
+                      </span>
+                      <span className="bg-red-100 text-red-600 text-[9px] font-black uppercase px-1.5 py-0.5 rounded">
+                        -10%
+                      </span>
+                    </div>
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Select Size Variant (10% Off)</label>
                     <select
                       value={currentSelection?.size || ""}
@@ -597,6 +614,9 @@ export default function Menu() {
                         </span>
                         <span className="text-orange-600 font-black text-sm">
                           {currencyString}{getDiscountedPrice(item.price).toLocaleString()}
+                        </span>
+                        <span className="bg-red-100 text-red-600 text-[9px] font-black uppercase px-1.5 py-0.5 rounded">
+                          -10%
                         </span>
                       </div>
                       {item.minQty > 1 && (
