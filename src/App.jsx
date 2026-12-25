@@ -16,7 +16,7 @@ const PopupAd = ({ imageUrl, onClose }) => (
       <button onClick={onClose} className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full z-10 transition">
         <X size={20} />
       </button>
-      <img src={imageUrl} alt="Promo Advertisement" className="w-full h-auto object-cover" />
+      <img src={imageUrl} alt="Festive Sale 10% Discount" className="w-full h-auto object-cover" />
     </div>
   </div>
 );
@@ -33,14 +33,14 @@ export default function App() {
       setLoading(false);
       
       // 24-hour Popup Logic
-      const lastPopupTime = localStorage.getItem('favichi_popup_timestamp');
+      const lastPopupTime = localStorage.getItem('favichi_festive_popup_timestamp');
       const currentTime = new Date().getTime();
       const twentyFourHours = 24 * 60 * 60 * 1000; // in milliseconds
 
       if (!lastPopupTime || currentTime - parseInt(lastPopupTime) > twentyFourHours) {
         setTimeout(() => {
           setShowAd(true);
-          localStorage.setItem('favichi_popup_timestamp', currentTime.toString());
+          localStorage.setItem('favichi_festive_popup_timestamp', currentTime.toString());
         }, 1000); // Wait 1 second after loading finishes before popping up
       }
     }, 1000);
@@ -52,7 +52,7 @@ export default function App() {
     <div className="min-h-screen bg-orange-50/40 text-slate-800 font-sans antialiased relative">
       
       {/* ADVERTISEMENT POPUP */}
-      {showAd && <PopupAd imageUrl="/my-ad-image.jpg" onClose={() => setShowAd(false)} />}
+      {showAd && <PopupAd imageUrl="/festive.jpg" onClose={() => setShowAd(false)} />}
 
       {/* LOADING SPLASH SCREEN */}
       {loading && (
@@ -81,7 +81,7 @@ export default function App() {
           <Hero />
           <Gallery />
           <Menu />
-          <Booking onBooking={(service) => window.open(`https://wa.me/${whatsappNumber}?text=Inquiry%20about%20${encodeURIComponent(service)}`, '_blank')} />
+          <Booking onBooking={(service) => window.open(`https://wa.me/${whatsappNumber}?text=Hello%20Everyday%20Favichi_eats,%20I%20am%20inquiring%20about%20${encodeURIComponent(service)}%20(10%25%20Festive%20Sale%20Discount)`, '_blank')} />
           <RentAChef />
           <section className="py-16 px-6 bg-slate-900 text-white grid md:grid-cols-2 gap-12 items-center border-t border-slate-800">
             <div className="max-w-md mx-auto md:mx-0 md:pl-12">
