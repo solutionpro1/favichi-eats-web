@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Utensils, ShoppingBag, Plus, Minus, Check, Trash2, MapPin, Navigation, ArrowLeft } from "lucide-react";
 
-// Helper function for 10% Festive Sale discount
-const getDiscountedPrice = (price) => Math.round(price * 0.90);
+const getDiscountedPrice = (price) => Math.round(price * 0.9);
 
 const categorizedMenu = {
   "Single Meal Packs": {
@@ -207,11 +206,11 @@ const categorizedMenu = {
     image: "/banner-combos.jpg",
     fallbackBg: "from-orange-950 to-rose-950",
     items: [
-      { 
-        id: "cb1", 
-        name: "Party Meals - 20 Guests", 
-        type: "flat", 
-        price: 280000, 
+      {
+        id: "cb1",
+        name: "Party Meals - 20 Guests",
+        type: "flat",
+        price: 280000,
         unit: "Combo",
         includes: [
           "5L Smokey Jollof Rice",
@@ -225,11 +224,11 @@ const categorizedMenu = {
           "10 wraps of pounded yam"
         ]
       },
-      { 
-        id: "cb2", 
-        name: "Standard Combo - 50 Guests", 
-        type: "flat", 
-        price: 550000, 
+      {
+        id: "cb2",
+        name: "Standard Combo - 50 Guests",
+        type: "flat",
+        price: 550000,
         unit: "Combo",
         includes: [
           "10L cooler Smokey Jollof Rice",
@@ -243,11 +242,11 @@ const categorizedMenu = {
           "2.5L Pounded yam"
         ]
       },
-      { 
-        id: "cb3", 
-        name: "Premium Meal Combo - 50 Guests", 
-        type: "flat", 
-        price: 750000, 
+      {
+        id: "cb3",
+        name: "Premium Meal Combo - 50 Guests",
+        type: "flat",
+        price: 750000,
         unit: "Combo",
         includes: [
           "10L cooler Smokey Jollof Rice",
@@ -261,11 +260,11 @@ const categorizedMenu = {
           "5L Eforiro/Assorted meat"
         ]
       },
-      { 
-        id: "cb4", 
-        name: "Superior Combo - 100/200 Guests", 
-        type: "flat", 
-        price: 2000000, 
+      {
+        id: "cb4",
+        name: "Superior Combo - 100/200 Guests",
+        type: "flat",
+        price: 2000000,
         unit: "Combo",
         includes: [
           "30L cooler Smokey Jollof Rice",
@@ -291,10 +290,8 @@ export default function Menu() {
   const [touchStartX, setTouchStartX] = useState(0);
   const [touchStartY, setTouchStartY] = useState(0);
 
-  // Flying Particle animation state
   const [flyingItem, setFlyingItem] = useState(null);
 
-  // Delivery states
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [gpsLocationLink, setGpsLocationLink] = useState("");
@@ -356,9 +353,9 @@ export default function Menu() {
       let newQty = current.qty + change;
 
       if (change > 0 && current.qty === 0 && minQty > 1) {
-        newQty = minQty; 
+        newQty = minQty;
       } else if (change < 0 && newQty < minQty) {
-        newQty = 0; 
+        newQty = 0;
       }
 
       if (newQty <= 0) {
@@ -379,11 +376,11 @@ export default function Menu() {
   };
 
   const calculateTotal = () => {
-    return Object.values(selectedItems).reduce((sum, item) => sum + (item.price * item.qty), 0);
+    return Object.values(selectedItems).reduce((sum, item) => sum + item.price * item.qty, 0);
   };
 
   const calculateOriginalTotal = () => {
-    return Object.values(selectedItems).reduce((sum, item) => sum + (item.originalPrice * item.qty), 0);
+    return Object.values(selectedItems).reduce((sum, item) => sum + item.originalPrice * item.qty, 0);
   };
 
   const handleTouchStart = (e) => {
@@ -400,7 +397,7 @@ export default function Menu() {
 
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 60) {
       const currentIdx = categoriesList.indexOf(activeTab);
-      
+
       if (diffX > 0) {
         if (currentIdx < categoriesList.length - 1) {
           setActiveTab(categoriesList[currentIdx + 1]);
@@ -463,7 +460,7 @@ export default function Menu() {
     textPayload += "\nOriginal Total: ₦" + originalSubtotal.toLocaleString() + "\n";
     textPayload += "Festive Sale Total Payable (10% Off): ₦" + finalSubtotal.toLocaleString() + "\n\n";
     textPayload += "📍 DELIVERY DETAILS:\n";
-    
+
     if (deliveryAddress.trim()) {
       textPayload += "Address: " + deliveryAddress.trim() + "\n";
     }
@@ -472,7 +469,7 @@ export default function Menu() {
     }
 
     textPayload += "\nPlease verify confirmation timelines. Thank you!";
-    
+
     window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(textPayload), "_blank");
   };
 
@@ -482,8 +479,6 @@ export default function Menu() {
 
   return (
     <section className="py-12 bg-white/40 px-4 md:px-6 border-y border-orange-100 relative overflow-hidden">
-      
-      {/* FLYING ADD-TO-CART PARTICLE ANIMATION */}
       {flyingItem && (
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[200] pointer-events-none animate-bounce">
           <div className="bg-orange-600 text-white font-black text-xs md:text-sm px-5 py-3 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-2 transform transition duration-700 scale-110">
@@ -494,8 +489,6 @@ export default function Menu() {
       )}
 
       <div className="max-w-6xl mx-auto pb-28">
-        
-        {/* FESTIVE 10% SALE BANNER */}
         <div className="bg-red-600 text-white font-black text-center py-4 px-4 mb-6 rounded-2xl shadow-lg border-4 border-emerald-700">
           🎄 FESTIVE SALE! ENJOY 10% OFF ALL MEALS &amp; BOOKINGS (DEC 25 – JAN 3)! 🎄
         </div>
@@ -522,20 +515,20 @@ export default function Menu() {
           ))}
         </div>
 
-        <div 
+        <div
           key={activeTab}
           className={"w-full rounded-3xl mb-8 min-h-[180px] md:min-h-[240px] shadow-sm relative overflow-hidden bg-gradient-to-br flex flex-col justify-end p-6 md:p-10 transition-all duration-700 transform bg-cover bg-center animate-fadeIn " + currentCategory.fallbackBg}
           style={{ backgroundImage: "url(" + currentCategory.image + ")" }}
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent z-0"></div>
-          
+
           <div className="relative z-10 max-w-2xl text-white">
             <h4 className="text-xl md:text-3xl font-black tracking-tight drop-shadow-sm">{currentCategory.title}</h4>
             <p className="text-xs md:text-sm text-orange-100/90 mt-2 font-medium leading-relaxed drop-shadow-sm">{currentCategory.desc}</p>
           </div>
         </div>
 
-        <div 
+        <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10 select-none cursor-grab active:cursor-grabbing min-h-[300px]"
@@ -544,8 +537,8 @@ export default function Menu() {
             const currentSelection = selectedItems[item.id];
 
             return (
-              <div 
-                key={item.id} 
+              <div
+                key={item.id}
                 className={"border rounded-2xl p-5 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between " + (currentSelection ? "border-orange-500 bg-orange-50/60 ring-2 ring-orange-500/20 shadow-md scale-[1.02]" : "border-slate-100 bg-white/90 hover:border-orange-200")}
               >
                 <div className="w-full">
@@ -557,7 +550,7 @@ export default function Menu() {
                       </span>
                     )}
                   </div>
-                  
+
                   {item.includes && (
                     <ul className="mt-3 space-y-1 bg-slate-50 border border-slate-100/70 p-3 rounded-xl text-left">
                       {item.includes.map((inc, index) => (
@@ -632,7 +625,6 @@ export default function Menu() {
                     </div>
                   </div>
                 )}
-
               </div>
             );
           })}
@@ -641,12 +633,11 @@ export default function Menu() {
 
       {currentTotal > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-3xl bg-slate-900 border border-slate-800 text-white shadow-2xl rounded-2xl p-4 md:p-5 z-50 flex flex-col gap-4 transition-all duration-500 transform animate-slideUp">
-          
           <div className="border-b border-slate-800 pb-3 max-h-36 overflow-y-auto no-scrollbar">
             <h5 className="text-[10px] font-bold text-yellow-400 uppercase tracking-widest mb-2">Cart Items (10% Festive Discount Applied):</h5>
             <div className="space-y-1.5">
               {Object.values(selectedItems).map((item) => (
-                <div key={item.id + (item.size || '')} className="flex justify-between items-center text-xs">
+                <div key={item.id + (item.size || "")} className="flex justify-between items-center text-xs">
                   <span className="text-slate-300 font-medium">
                     {item.name} {item.size ? `(${item.size})` : `x${item.qty}`}
                   </span>
@@ -666,20 +657,20 @@ export default function Menu() {
           {isCheckingOut && (
             <div className="border-b border-slate-800 pb-4 pt-1 animate-fadeIn">
               <div className="flex items-center gap-2 text-orange-400 font-black text-xs uppercase tracking-widest mb-3">
-                <button 
-                  onClick={() => setIsCheckingOut(false)} 
+                <button
+                  onClick={() => setIsCheckingOut(false)}
                   className="mr-1 bg-slate-800 p-1.5 rounded-lg text-slate-400 hover:text-white transition"
                 >
                   <ArrowLeft size={14} />
                 </button>
                 <span>Delivery Logistics Mapping</span>
               </div>
-              
+
               <div className="grid md:grid-cols-5 gap-3 items-start">
                 <div className="md:col-span-3 relative">
                   <MapPin size={16} className="absolute left-3.5 top-3.5 text-slate-500" />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="Type your complete house/office delivery address..."
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
@@ -754,7 +745,6 @@ export default function Menu() {
               </button>
             )}
           </div>
-
         </div>
       )}
     </section>
